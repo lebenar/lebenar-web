@@ -1,0 +1,27 @@
+{
+  "id": "/?app=1",
+  "name": "LEBENAR® · Comunidad",
+  "short_name": "LEBENAR®",
+  "description": "Crecer ayudando a crecer. Tu comunidad y formación con acceso autorizado.",
+  "lang": "es-AR",
+  "start_url": "/?app=1#comunidad",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#081C29",
+  "theme_color": "#081C29",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "assets/icons/lebenar-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/lebenar-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

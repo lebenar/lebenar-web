@@ -1,8 +1,8 @@
-import {createCommunity} from './community-controller.mjs?v=social-1';
+import {createCommunity} from './community-controller.mjs?v=app-1';
 import {getApp} from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js';
 import {getFirestore,doc,getDocFromServer,collection,query,orderBy,limit,onSnapshot,addDoc,serverTimestamp,deleteDoc} from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js';
-import {subscribeAccess,mountAccess,accessUser} from './membership-20261025.js?v=social-1';
-import {setProgressAccess} from './progress-20261025.js?v=social-1';
+import {subscribeAccess,mountAccess,accessUser} from './membership-20261025.js?v=app-1';
+import {setProgressAccess} from './progress-20261025.js?v=app-1';
 const portal=window.lebenarPortal,db=getFirestore(getApp());const social=createCommunity({db,getUser:accessUser,getAccess:()=>portal.getAccess()});let generation=0,lastKey='',catalogMessage='',catalogBusy=false;
 const expectedIds=new Set(['despegue-spotify','despegue-youtube','guia-inicio','siglo-xxi','biblioteca','como-contactar','lista-profesional']);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;};
@@ -43,4 +43,4 @@ subscribeAccess(access=>{
  if(access.training)loadCatalog(access,run);else mount();
 });
 
-import('./notifications-20261026.js?v=social-1').catch(()=>{const host=document.querySelector('#notification-host');if(host)host.textContent='Avisos no disponibles';});
+import('./notifications-20261026.js?v=app-1').catch(()=>{const host=document.querySelector('#notification-host');if(host)host.textContent='Avisos no disponibles';});

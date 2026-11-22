@@ -39,5 +39,5 @@ export function createProfileController({db,onChange}){
   fields.append(el('p','Tu perfil es privado. Si tenés acceso a la comunidad, podés activar allí una ficha con tu nombre, foto elegida y presentación. Una vez compartida, los cambios que guardes aquí también actualizan esa ficha. Tu correo y tu progreso permanecen privados.'));
   const submit=el('button',busy?'Guardando…':'Guardar perfil');submit.type='submit';submit.className='btn btn-gold';fields.append(submit);form.onsubmit=e=>{e.preventDefault();save();};
  }
- return {setIdentity,mount,requestName(){if(loading||error||busy||dirty||!saved)return '';try{return fullName(validateProfile(saved));}catch{return '';}}};
+ return {setIdentity,mount,identity(){return saved&&!loading&&!error?{displayName:fullName(saved),photoURL:googlePhoto(saved.photoURL||'')}:null;},requestName(){if(loading||error||busy||dirty||!saved)return '';try{return fullName(validateProfile(saved));}catch{return '';}}};
 }

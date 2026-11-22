@@ -1,4 +1,4 @@
-import {createProfileController} from './profile-controller.mjs?v=social-1';
+import {createProfileController} from './profile-controller.mjs?v=app-1';
 import {initializeApp,getApps,getApp} from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js';
 import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut} from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js';
 import {getFirestore,doc,onSnapshot,runTransaction,serverTimestamp,collection,query,where,limit,updateDoc} from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js';
@@ -84,8 +84,10 @@ export function accessUser(){return user;}
 function notificationContext(){return {uid:user?.uid||null,profile:membership?.profile||null,version:membership?.updatedAt?.toMillis?.()||0,roleVersion:adminRecord?.updatedAt?.toMillis?.()||0};}
 export function openPendingRequests(){filter='pending';location.hash='#administracion';render();}
 function render(){
+ const person=document.querySelector('#app-person');
+ if(person){const own=user?profiles.identity():null;const name=person.querySelector('[data-own-name]'),avatar=person.querySelector('[data-own-avatar]');name.textContent=own?.displayName||(user?'Completá tu perfil':'Tu perfil');avatar.replaceChildren();if(user&&own?.photoURL){const img=element('img');img.src=own.photoURL;img.alt='Tu foto de perfil';img.referrerPolicy='no-referrer';img.onerror=()=>{avatar.textContent='LB';};avatar.append(img);}else avatar.textContent=own?.displayName?own.displayName.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase():'LB';}
  const root=document.querySelector('#access-app');if(!root)return;listStop?.();listStop=null;root.replaceChildren();const state=accessState({user,membership,admin,loading,error});
- root.append(element('h1','Tu acceso a LEBENAR®'));
+ root.append(element('h2','Tu acceso a LEBENAR®'));
  const msg=element('p',message);msg.id='access-message';msg.setAttribute('role','status');root.append(msg);
  if(!user){root.append(element('p','La formación es gratuita para personas autorizadas. Ingresá con Google y solicitá la aprobación del equipo.'));button('Continuar con Google',login,root,loading);return;}
  root.append(element('p',user.displayName||'Tu cuenta'),element('small',user.email||''));button('Cerrar sesión',logout,root);

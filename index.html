@@ -6,16 +6,20 @@
   <meta name="description" content="LEBENAR® · Crecer ayudando a crecer. Un espacio de formación para aprender, emprender y crecer en equipo.">
   <meta name="theme-color" content="#081C29">
   <title>LEBENAR® · Crecer ayudando a crecer</title>
+  <link rel="manifest" href="lebenar.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/lebenar-192.png">
+  <script src="social-app-20261122.js?v=app-1" defer></script>
   <link rel="icon" href="assets/images/logo-lebenar.webp">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="visual.css">
   <link rel="stylesheet" href="app-20261024-immersive.css">
-  <link rel="stylesheet" href="notifications-20261026.css?v=social-1">
-  <link rel="stylesheet" href="home-20261026.css?v=social-1">
-  <link rel="stylesheet" href="profile.css?v=social-1">
-  <script src="portal-app-20261025.js?v=social-1" defer></script>
+  <link rel="stylesheet" href="notifications-20261026.css?v=app-1">
+  <link rel="stylesheet" href="home-20261026.css?v=app-1">
+  <link rel="stylesheet" href="profile.css?v=app-1">
+  <script src="portal-app-20261025.js?v=app-1" defer></script>
 <style>[hidden]{display:none!important}.top-right{flex-wrap:wrap}#equipo-contacto{overflow-wrap:anywhere}.panel li{margin:12px 0}.access-journey{padding:20px;margin:20px 0;border:1px solid #76B9BB;border-radius:20px;background:#081C2980}</style>
-<link rel="stylesheet" href="community.css?v=social-1">
+<link rel="stylesheet" href="community.css?v=app-1">
+<link rel="stylesheet" href="social-app-20261122.css?v=app-1">
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -24,13 +28,15 @@
     <a class="brand" href="#inicio" aria-label="LEBENAR, ir al inicio"><img src="assets/images/logo-lebenar.webp" alt="" width="54" height="54"><span>LEBENAR<sup>®</sup><small>CRECER AYUDANDO A CRECER</small></span></a>
     <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
     <div class="menu-content" id="menu">
+      <a class="app-person" id="app-person" href="#acceso" hidden><span class="app-person-avatar" data-own-avatar>LB</span><strong data-own-name>Tu perfil</strong><small data-access-label>Comprobando acceso…</small></a>
       <p class="nav-label">TU ESPACIO DE FORMACIÓN</p>
       <nav id="nav"></nav>
       <div class="sidebar-bottom"><span class="private-dot"></span> <span data-access-label>Comprobando acceso…</span><small>Un paso a la vez.<br>Siempre hacia adelante.</small><div class="author-avatar">LB</div><strong>Leonel Benítez</strong><span>Fundador de LEBENAR®</span></div>
     </div>
   </aside>
   <div class="workspace">
-    <header class="topbar"><span id="breadcrumb">Tu espacio para crecer</span><div class="top-right"><div id="notification-host"></div><span class="free-label" data-access-label>Comprobando acceso…</span><a id="session-entry" href="#acceso">Ingresar con Google</a><a href="#progreso" class="progress-link" id="top-progress" hidden>Mi progreso <span>0</span></a></div></header>
+    <header class="topbar"><span id="breadcrumb">Tu espacio para crecer</span><div class="top-right"><a class="app-open" href="?app=1#comunidad">Abrir app</a><div id="notification-host"></div><span class="free-label" data-access-label>Comprobando acceso…</span><a id="session-entry" href="#acceso">Ingresar con Google</a><a href="#progreso" class="progress-link" id="top-progress" hidden>Mi progreso <span>0</span></a></div></header>
+    <section id="app-install" class="app-install" hidden aria-label="Instalar LEBENAR"><span>Tu comunidad, a un toque.</span><button id="app-install-button" class="btn btn-light" type="button">Instalar app</button><p id="app-install-message" role="status"></p></section>
     <main id="contenido" tabindex="-1"></main>
     <footer><span>LEBENAR® <span class="footer-line">/</span> Crecer ayudando a crecer</span><a href="#acerca">Leonel Benítez · Acerca de este espacio ↗</a></footer>
   </div>
