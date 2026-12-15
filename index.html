@@ -154,6 +154,25 @@ textarea{resize:vertical;min-height:104px}
 .form .secondary{margin-top:10px}
 .status{min-height:1.5em;margin:10px 0 0;font-size:.88rem;color:var(--cobre-claro)}
 
+/* cotizador embebido */
+.cotizador-embed{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--sombra);background:#0b1826;max-width:960px;margin:8px auto 0}
+.cot-head{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.cot-dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(63,178,127,.18);flex:none}
+.cot-title{font-weight:700;font-size:.92rem;letter-spacing:.02em}
+.cot-expand{margin-left:auto;font-size:.82rem;color:var(--cobre-claro);text-decoration:none;white-space:nowrap}
+.cot-expand:hover{text-decoration:underline}
+.cot-frame{width:100%;height:760px;border:0;display:block;background:#0a1320}
+.cot-cta{max-width:960px;margin:18px auto 0;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border:1px solid var(--line);background:linear-gradient(120deg,rgba(192,133,82,.12),transparent 60%),var(--panel);border-radius:14px;padding:22px 26px}
+.cot-cta-txt{display:flex;flex-direction:column;gap:4px}
+.cot-cta-txt b{font-size:1.05rem}
+.cot-cta-txt span{font-size:.9rem;color:var(--muted)}
+.cot-cta .button{white-space:nowrap}
+@media(max-width:560px){.cot-cta{flex-direction:column;align-items:flex-start}.cot-cta .button{width:100%}}
+.cot-contacto{max-width:960px;margin:22px auto 0;text-align:center;font-size:.92rem}
+.cot-contacto a{color:var(--cobre-claro);text-decoration:none}
+.cot-contacto a:hover{text-decoration:underline}
+@media(max-width:560px){.cot-frame{height:620px}.cot-expand{font-size:.74rem}}
+
 /* empresas */
 .corporate{border:1px solid var(--line);background:
   linear-gradient(120deg,rgba(192,133,82,.12),transparent 60%),var(--panel);
@@ -328,47 +347,39 @@ footer a{color:var(--cobre-claro);text-decoration:none}
 
 <!-- COTIZAR -->
 <section class="section alt" id="cotizar">
-  <div class="wrap quote">
-    <div>
-      <div class="eyebrow">Solicitud de servicio</div>
-      <h2>Planificá tu próximo traslado.</h2>
-      <p>Completá los datos y preparamos tu consulta por correo. Te confirmamos disponibilidad y presupuesto por separado.</p>
-      <p>No se realiza ningún cargo ni queda confirmada una reserva al completar esta solicitud.</p>
-      <p style="margin-top:18px"><b style="color:var(--text)">Contacto directo</b><br>
-        <a href="https://api.whatsapp.com/send?phone=5491138778903" target="_blank" rel="noopener" style="color:var(--cobre-claro);text-decoration:none">WhatsApp +54 9 11 3877 8903</a><br>
-        <a href="mailto:lebenar.business@gmail.com" style="color:var(--cobre-claro);text-decoration:none">lebenar.business@gmail.com</a><br>
-        <a href="https://instagram.com/lebenar.business" target="_blank" rel="noopener" style="color:var(--cobre-claro);text-decoration:none">@lebenar.business</a>
-      </p>
+  <div class="wrap">
+    <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto">
+      <div class="eyebrow" style="justify-content:center;display:flex">Cotizá en segundos</div>
+      <h2>Calculá tu viaje y reservá al instante.</h2>
+      <p>Elegí el servicio, cargá origen y destino, y obtené tu <b style="color:var(--text)">precio estimado al momento</b>. Si te convence, confirmás y tu solicitud nos llega enseguida. Sin llamadas, sin esperas.</p>
     </div>
-    <form class="form" id="quote-form">
-      <div class="fields">
-        <div class="field full"><label for="service">Tipo de servicio</label>
-          <select id="service" name="service" required>
-            <option value="">Seleccionar</option>
-            <option>Traslado ejecutivo</option>
-            <option>Aeropuerto o terminal</option>
-            <option>Viaje al interior</option>
-            <option>Disposición por horas</option>
-            <option>Logística y entregas</option>
-            <option>Servicio corporativo</option>
-          </select></div>
-        <div class="field"><label for="origin">Origen</label><input id="origin" name="origin" required placeholder="Dirección y localidad" maxlength="180"></div>
-        <div class="field"><label for="destination">Destino</label><input id="destination" name="destination" required placeholder="Dirección y localidad" maxlength="180"></div>
-        <div class="field"><label for="date">Fecha solicitada</label><input id="date" type="date" name="date" required></div>
-        <div class="field"><label for="time">Horario aproximado</label><input id="time" type="time" name="time" required></div>
-        <div class="field"><label for="trip">Modalidad</label>
-          <select id="trip" name="trip"><option>Solo ida</option><option>Ida y vuelta</option><option>Por horas</option><option>Varias paradas</option></select></div>
-        <div class="field"><label for="wait">Horas de espera (opcional)</label><input id="wait" type="number" min="0" max="48" step="0.5" name="wait" placeholder="0"></div>
-        <div class="field full"><label for="notes">Detalles adicionales (opcional)</label><textarea id="notes" name="notes" maxlength="800" placeholder="Cantidad de pasajeros, equipaje, paradas, tipo de carga u otras necesidades"></textarea></div>
-        <div class="field"><label for="name">Nombre o empresa</label><input id="name" name="name" required maxlength="120" autocomplete="name"></div>
-        <div class="field"><label for="contact">Teléfono o correo de contacto</label><input id="contact" name="contact" required maxlength="140"></div>
+
+    <!-- Cotizador real embebido (tu WebApp de Apps Script) -->
+    <div class="cotizador-embed">
+      <div class="cot-head">
+        <span class="cot-dot"></span>
+        <span class="cot-title">Cotizador LEBENAR</span>
+        <a class="cot-expand" href="https://script.google.com/macros/s/AKfycbyB12QK63fyesxItBsy3gxvJ5fr6owYjvEGeQPMUROw3DAjbR5yF29lNS4LkLW_TnL_/exec" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a>
       </div>
-      <p class="note">Tus datos no se guardan en esta página. Se usan para preparar el correo en tu aplicación de email; revisalo y envialo manualmente.</p>
-      <button class="button" type="submit">Preparar solicitud por correo</button>
-      <button class="button secondary" type="button" id="copy">Copiar solicitud</button>
-      <p class="status" id="status" role="status"></p>
-      <noscript><p>Para usar el formulario activá JavaScript o escribinos a <a href="mailto:lebenar.business@gmail.com">lebenar.business@gmail.com</a>.</p></noscript>
-    </form>
+      <iframe class="cot-frame" title="Cotizador de viajes LEBENAR"
+        src="https://script.google.com/macros/s/AKfycbyB12QK63fyesxItBsy3gxvJ5fr6owYjvEGeQPMUROw3DAjbR5yF29lNS4LkLW_TnL_/exec"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+    <!-- Botón grande siempre visible (funciona aunque Google bloquee el embebido) -->
+    <div class="cot-cta">
+      <div class="cot-cta-txt">
+        <b>¿No ves el cotizador o preferís pantalla completa?</b>
+        <span>Abrí el cotizador LEBENAR y obtené tu precio estimado en segundos.</span>
+      </div>
+      <a class="button" href="https://script.google.com/macros/s/AKfycbyB12QK63fyesxItBsy3gxvJ5fr6owYjvEGeQPMUROw3DAjbR5yF29lNS4LkLW_TnL_/exec" target="_blank" rel="noopener">Cotizar mi viaje ahora ↗</a>
+    </div>
+
+    <p class="cot-contacto">¿Preferís coordinarlo con una persona? Escribinos por
+      <a href="https://api.whatsapp.com/send?phone=5491138778903" target="_blank" rel="noopener">WhatsApp +54 9 11 3877 8903</a> ·
+      <a href="mailto:lebenar.business@gmail.com">lebenar.business@gmail.com</a> ·
+      <a href="https://instagram.com/lebenar.business" target="_blank" rel="noopener">@lebenar.business</a>
+    </p>
   </div>
 </section>
 
@@ -399,22 +410,10 @@ var menuBtn=document.getElementById('menuBtn'),menu=document.getElementById('men
 menuBtn.addEventListener('click',function(){var o=menu.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)});
 menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');menuBtn.setAttribute('aria-expanded',false)})});
 
-// ── portal de clientes: apunta al ERP de Apps Script (reemplazar URL_PORTAL por el link /exec real) ──
-var URL_PORTAL="__PENDIENTE_LINK_EXEC__";
+// ── portal de clientes: apunta a tu WebApp de Apps Script (/exec) ──
+var URL_PORTAL="https://script.google.com/macros/s/AKfycbyB12QK63fyesxItBsy3gxvJ5fr6owYjvEGeQPMUROw3DAjbR5yF29lNS4LkLW_TnL_/exec";
 var bp=document.getElementById('btnPortal');
-bp.addEventListener('click',function(e){
-  if(URL_PORTAL.indexOf('http')!==0){e.preventDefault();alert('El acceso al portal se habilita en breve. Por ahora, escribinos y te ayudamos a ingresar.');}
-  else{bp.href=URL_PORTAL;}
-});
-if(URL_PORTAL.indexOf('http')===0){bp.href=URL_PORTAL;}
-
-// ── formulario de cotización (prepara correo; no guarda datos) ──
-var form=document.getElementById('quote-form'),status=document.getElementById('status'),date=document.getElementById('date');
-var now=new Date();date.min=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
-function requestText(){var f=new FormData(form),v=function(k){return String(f.get(k)||'').trim()};
-  return ['Hola LEBENAR, solicito una cotización.','','Servicio: '+v('service'),'Origen: '+v('origin'),'Destino: '+v('destination'),'Fecha: '+v('date'),'Horario: '+v('time'),'Modalidad: '+v('trip'),'Horas de espera: '+(v('wait')||'A convenir'),'Detalles: '+(v('notes')||'Sin detalles adicionales'),'Nombre o empresa: '+v('name'),'Contacto: '+v('contact')].join('\n');}
-form.addEventListener('submit',function(e){e.preventDefault();if(!form.reportValidity())return;status.textContent='Revisá y enviá la solicitud en tu aplicación de correo.';location.href='mailto:lebenar.business@gmail.com?subject='+encodeURIComponent('Solicitud de cotización LEBENAR')+'&body='+encodeURIComponent(requestText());});
-document.getElementById('copy').addEventListener('click',async function(){if(!form.reportValidity())return;try{await navigator.clipboard.writeText(requestText());status.textContent='Solicitud copiada. Podés pegarla en tu aplicación de correo.';}catch(e){status.textContent='No fue posible copiar. Usá la opción de preparar el correo.';}});
+if(bp){bp.href=URL_PORTAL;}
 </script>
 </body>
 </html>
