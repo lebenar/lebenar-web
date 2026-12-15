@@ -1,0 +1,12 @@
+name = "lebenar-portal"
+main = "worker.mjs"
+compatibility_date = "2026-12-15"
+workers_dev = false
+# Configurar en Cloudflare la ruta lebenar.com.ar/api/portal/* con DNS proxied.
+# No desplegar hasta vincular la base D1 privada y configurar AUTH_PEPPER como secreto.
+[vars]
+PORTAL_ENABLED = "false"
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "lebenar-portal"
+# database_id = "REEMPLAZAR_CON_ID_D1"
