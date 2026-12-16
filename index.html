@@ -154,24 +154,49 @@ textarea{resize:vertical;min-height:104px}
 .form .secondary{margin-top:10px}
 .status{min-height:1.5em;margin:10px 0 0;font-size:.88rem;color:var(--cobre-claro)}
 
-/* cotizador embebido */
-.cotizador-embed{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--sombra);background:#0b1826;max-width:960px;margin:8px auto 0}
-.cot-head{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
-.cot-dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(63,178,127,.18);flex:none}
-.cot-title{font-weight:700;font-size:.92rem;letter-spacing:.02em}
-.cot-expand{margin-left:auto;font-size:.82rem;color:var(--cobre-claro);text-decoration:none;white-space:nowrap}
-.cot-expand:hover{text-decoration:underline}
-.cot-frame{width:100%;height:760px;border:0;display:block;background:#0a1320}
-.cot-cta{max-width:960px;margin:18px auto 0;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border:1px solid var(--line);background:linear-gradient(120deg,rgba(192,133,82,.12),transparent 60%),var(--panel);border-radius:14px;padding:22px 26px}
-.cot-cta-txt{display:flex;flex-direction:column;gap:4px}
-.cot-cta-txt b{font-size:1.05rem}
-.cot-cta-txt span{font-size:.9rem;color:var(--muted)}
-.cot-cta .button{white-space:nowrap}
-@media(max-width:560px){.cot-cta{flex-direction:column;align-items:flex-start}.cot-cta .button{width:100%}}
-.cot-contacto{max-width:960px;margin:22px auto 0;text-align:center;font-size:.92rem}
+/* cotizador fiel */
+.cot-box{max-width:760px;margin:8px auto 0;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:var(--sombra);padding:clamp(20px,4vw,34px)}
+.cot-paso{display:flex;gap:16px;margin-bottom:22px}
+.cot-num{width:30px;height:30px;flex:none;border-radius:50%;background:var(--cobre);color:#1a1008;font-weight:800;display:grid;place-items:center;font-size:.95rem}
+.cot-paso-body{flex:1;min-width:0}
+.cot-paso-body>label{display:block;font-size:.9rem;font-weight:700;margin-bottom:10px;color:var(--text);text-transform:none;letter-spacing:0}
+.cot-chips{display:flex;gap:10px;flex-wrap:wrap}
+.cot-chips.cat{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr))}
+.cot-svc,.cot-cat{background:var(--input-bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:14px 16px;cursor:pointer;font-weight:600;font-size:.92rem;transition:all .2s;font-family:inherit}
+.cot-cat{display:flex;flex-direction:column;align-items:center;gap:5px;padding:14px 8px}
+.cot-cat .ic{font-size:1.5rem}
+.cot-cat .nm{font-size:.8rem}
+.cot-svc:hover,.cot-cat:hover{border-color:var(--cobre-claro)}
+.cot-svc.activo,.cot-cat.activo{border-color:var(--cobre-claro);background:rgba(220,192,146,.12);box-shadow:0 0 0 1px var(--cobre-claro) inset}
+.cot-box input[type=text],.cot-box input[type=number]{width:100%;background:#0b1826;color:var(--text);border:1px solid #3a4e5c;border-radius:9px;padding:13px;min-height:48px;font-size:.95rem}
+.cot-box input:focus{border-color:var(--cobre-claro);outline:none}
+.cot-parada{display:flex;gap:8px;margin-top:10px}
+.cot-parada-input{flex:1}
+.cot-x{background:transparent;border:1px solid rgba(239,68,68,.4);color:#ef7777;border-radius:9px;width:48px;flex:none;cursor:pointer;font-size:1rem}
+.cot-mini{background:transparent;border:1px dashed var(--cobre-claro);color:var(--cobre-claro);border-radius:8px;padding:9px 14px;margin-top:10px;cursor:pointer;font-size:.82rem;font-weight:600;font-family:inherit}
+.cot-extras{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;align-items:flex-end}
+.cot-extra{display:flex;flex-direction:column;gap:5px;flex:1;min-width:130px}
+.cot-extra span{font-size:.78rem;color:var(--muted);font-weight:600}
+.cot-check{display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--muted);cursor:pointer;padding-bottom:12px}
+.cot-check input{width:auto;min-height:0}
+.cot-btn-main{width:100%;margin-top:6px}
+.cot-msg{min-height:1.4em;margin:12px 0 0;font-size:.88rem;text-align:center}
+.cot-msg.aviso{color:#f0b429}.cot-msg.error{color:#ef7777}.cot-msg.info{color:var(--cobre-claro)}
+.cot-resultado{margin-top:24px;border-top:1px solid var(--line);padding-top:24px}
+.cot-precio-wrap{text-align:center;margin-bottom:18px}
+.cot-precio-label{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.cot-precio{font-size:clamp(2.6rem,7vw,3.6rem);color:var(--cobre-claro);font-weight:300;line-height:1.1;margin:6px 0}
+.cot-precio-cat{font-size:.9rem;color:var(--text);font-weight:600}
+.cot-desglose{background:#0b1826;border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:9px}
+.cot-fila{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted)}
+.cot-fila b{color:var(--text);font-weight:600}
+.cot-nota{font-size:.8rem;color:var(--muted);text-align:center;margin:14px 0}
+.cot-reservar{width:100%;background:var(--ok);border-color:var(--ok);color:#06240f}
+.cot-reservar:hover{background:#4fc98f;border-color:#4fc98f}
+.cot-contacto{max-width:760px;margin:22px auto 0;text-align:center;font-size:.92rem}
 .cot-contacto a{color:var(--cobre-claro);text-decoration:none}
 .cot-contacto a:hover{text-decoration:underline}
-@media(max-width:560px){.cot-frame{height:620px}.cot-expand{font-size:.74rem}}
+@media(max-width:560px){.cot-chips{flex-direction:column}.cot-svc{width:100%}.cot-chips.cat{grid-template-columns:repeat(3,1fr)}}
 
 /* empresas */
 .corporate{border:1px solid var(--line);background:
@@ -354,25 +379,57 @@ footer a{color:var(--cobre-claro);text-decoration:none}
       <p>Elegí el servicio, cargá origen y destino, y obtené tu <b style="color:var(--text)">precio estimado al momento</b>. Si te convence, confirmás y tu solicitud nos llega enseguida. Sin llamadas, sin esperas.</p>
     </div>
 
-    <!-- Cotizador real embebido (tu WebApp de Apps Script) -->
-    <div class="cotizador-embed">
-      <div class="cot-head">
-        <span class="cot-dot"></span>
-        <span class="cot-title">Cotizador LEBENAR</span>
-        <a class="cot-expand" href="https://script.google.com/macros/s/AKfycbyB12QK63fyesxItBsy3gxvJ5fr6owYjvEGeQPMUROw3DAjbR5yF29lNS4LkLW_TnL_/exec" target="_blank" rel="noopener">Abrir en pantalla completa ↗</a>
+    <!-- Cotizador Fiel (motor propio + Google Maps) -->
+    <div class="cot-box">
+      <!-- Paso 1: servicio -->
+      <div class="cot-paso">
+        <span class="cot-num">1</span>
+        <div class="cot-paso-body">
+          <label>¿Qué necesitás trasladar?</label>
+          <div id="cot-servicios" class="cot-chips"></div>
+        </div>
       </div>
-      <iframe class="cot-frame" title="Cotizador de viajes LEBENAR"
-        src="https://script.google.com/macros/s/AKfycbyB12QK63fyesxItBsy3gxvJ5fr6owYjvEGeQPMUROw3DAjbR5yF29lNS4LkLW_TnL_/exec"
-        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>
 
-    <!-- Botón grande siempre visible (funciona aunque Google bloquee el embebido) -->
-    <div class="cot-cta">
-      <div class="cot-cta-txt">
-        <b>¿No ves el cotizador o preferís pantalla completa?</b>
-        <span>Abrí el cotizador LEBENAR y obtené tu precio estimado en segundos.</span>
+      <!-- Paso 2: categoría (aparece al elegir servicio) -->
+      <div class="cot-paso" id="cot-paso-2" style="display:none">
+        <span class="cot-num">2</span>
+        <div class="cot-paso-body">
+          <label>Elegí el tipo de vehículo</label>
+          <div id="cot-categorias" class="cot-chips cat"></div>
+        </div>
       </div>
-      <a class="button" href="https://script.google.com/macros/s/AKfycbyB12QK63fyesxItBsy3gxvJ5fr6owYjvEGeQPMUROw3DAjbR5yF29lNS4LkLW_TnL_/exec" target="_blank" rel="noopener">Cotizar mi viaje ahora ↗</a>
+
+      <!-- Paso 3: recorrido -->
+      <div class="cot-paso">
+        <span class="cot-num">3</span>
+        <div class="cot-paso-body">
+          <label>¿Desde dónde y hacia dónde?</label>
+          <input type="text" id="cot-origen" placeholder="Dirección de origen">
+          <div id="cot-paradas"></div>
+          <button type="button" class="cot-mini" onclick="cotAgregarParada()">+ Agregar parada intermedia</button>
+          <input type="text" id="cot-destino" placeholder="Dirección de destino" style="margin-top:10px">
+          <div class="cot-extras">
+            <label class="cot-extra"><span>Demora / espera (min)</span><input type="number" id="cot-demora" min="0" value="0"></label>
+            <label class="cot-extra"><span>Peajes ($)</span><input type="number" id="cot-peajes" min="0" value="0"></label>
+            <label class="cot-check"><input type="checkbox" id="cot-factura"> Necesito factura (+IVA)</label>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="button cot-btn-main" id="cot-btn" onclick="cotCotizar()">Cotizar mi viaje</button>
+      <p class="cot-msg" id="cot-msg" role="status"></p>
+
+      <!-- Resultado -->
+      <div class="cot-resultado" id="cot-resultado" style="display:none">
+        <div class="cot-precio-wrap">
+          <span class="cot-precio-label">Precio estimado</span>
+          <div class="cot-precio" id="cot-precio">$ 0</div>
+          <span class="cot-precio-cat" id="cot-precio-cat"></span>
+        </div>
+        <div class="cot-desglose" id="cot-desglose"></div>
+        <p class="cot-nota">Valor estimado sujeto a confirmación de disponibilidad. No implica reserva ni cobro.</p>
+        <button type="button" class="button cot-reservar" onclick="cotReservar()">Acepto la tarifa · Solicitar este viaje</button>
+      </div>
     </div>
 
     <p class="cot-contacto">¿Preferís coordinarlo con una persona? Escribinos por
@@ -414,6 +471,29 @@ menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',functi
 var URL_PORTAL="https://script.google.com/macros/s/AKfycbyB12QK63fyesxItBsy3gxvJ5fr6owYjvEGeQPMUROw3DAjbR5yF29lNS4LkLW_TnL_/exec";
 var bp=document.getElementById('btnPortal');
 if(bp){bp.href=URL_PORTAL;}
+</script>
+
+<!-- ── Cotizador Fiel: motor + interfaz ── -->
+<script src="cotizador.js"></script>
+<script src="cotizador-ui.js"></script>
+<script>
+/* Clave de Google Maps.
+   REEMPLAZAR __GOOGLE_MAPS_API_KEY__ por la clave real (restringida al dominio lebenar.com.ar).
+   Si no está puesta, el cotizador muestra un aviso en lugar de romperse. */
+(function(){
+  var KEY="__GOOGLE_MAPS_API_KEY__";
+  if(KEY.indexOf("__GOOGLE")===0){
+    var m=document.getElementById('cot-msg');
+    if(m){m.textContent="El cotizador se activa en cuanto se cargue la clave de Google Maps.";m.className="cot-msg info";}
+    var b=document.getElementById('cot-btn'); if(b){b.disabled=true;}
+    return;
+  }
+  var s=document.createElement('script');
+  s.src="https://maps.googleapis.com/maps/api/js?key="+KEY+"&libraries=places&language=es-419&region=AR&callback=initCotizador";
+  s.async=true; s.defer=true;
+  s.onerror=function(){var m=document.getElementById('cot-msg');if(m){m.textContent="No se pudo cargar Google Maps. Revisá la clave y sus restricciones.";m.className="cot-msg error";}};
+  document.head.appendChild(s);
+})();
 </script>
 </body>
 </html>
